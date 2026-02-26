@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --nokia-green: #9bbc0f;
+    --nokia-dark: #0f380f;
+    --nokia-mid: #306230;
+    --nokia-light: #8bac0f;
+    --screen-bg: #8bac0f;
+}
+
+body {
+    font-family: 'VT323', monospace;
+    background-color: var(--nokia-dark);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.game-container {
+    background-color: #1a1a1a;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 
+        0 0 0 4px #333,
+        0 0 0 8px #1a1a1a,
+        0 20px 60px rgba(0, 0, 0, 0.5);
+    max-width: 320px;
+    width: 100%;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.header h1 {
+    color: var(--nokia-green);
+    font-size: 28px;
+    letter-spacing: 4px;
+    text-shadow: 2px 2px 0 var(--nokia-dark);
+    margin-bottom: 10px;
+}
+
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    background-color: var(--nokia-dark);
+    border-radius: 8px;
+    padding: 8px;
+    border: 2px solid var(--nokia-mid);
+}
+
+.score, .high-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.label {
+    color: var(--nokia-mid);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+#score, #high-score {
+    color: var(--nokia-green);
+    font-size: 24px;
+    line-height: 1;
+}
+
+.screen {
+    position: relative;
+    background-color: var(--screen-bg);
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+    margin-bottom: 15px;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+.game-over, .start-screen {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    background-color: var(--screen-bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.game-over-text, .start-text {
+    color: var(--nokia-dark);
+    font-size: 32px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+.final-score {
+    color: var(--nokia-dark);
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.restart-btn, .start-btn {
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    background-color: var(--nokia-dark);
+    color: var(--nokia-green);
+    border: 3px solid var(--nokia-mid);
+    padding: 10px 20px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: all 0.1s;
+}
+
+.restart-btn:hover, .start-btn:hover {
+    background-color: var(--nokia-mid);
+    transform: scale(1.05);
+}
+
+.restart-btn:active, .start-btn:active {
+    transform: scale(0.95);
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.d-pad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.d-middle {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.d-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    background-color: #333;
+    color: #666;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 
+        0 4px 0 #222,
+        0 5px 10px rgba(0, 0, 0, 0.3);
+    transition: all 0.1s;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+}
+
+.d-btn:active, .d-btn.active {
+    transform: translateY(4px);
+    box-shadow: 
+        0 0 0 #222,
+        0 1px 5px rgba(0, 0, 0, 0.3);
+}
+
+.d-btn[data-dir]:hover {
+    color: var(--nokia-green);
+}
+
+.d-center {
+    background-color: #222;
+    font-size: 16px;
+}
+
+.footer {
+    text-align: center;
+    color: #666;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* Scanline effect */
+.screen::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.03),
+        rgba(0, 0, 0, 0.03) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+    border-radius: 5px;
+}
+
+/* Mobile responsive */
+@media (max-width: 360px) {
+    .game-container {
+        padding: 15px;
+    }
+    
+    .header h1 {
+        font-size: 24px;
+    }
+    
+    .d-btn {
+        width: 45px;
+        height: 45px;
+    }
+}

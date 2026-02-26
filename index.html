@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Snake</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>RETRO SNAKE</h1>
+            <div class="score-board">
+                <div class="score">
+                    <span class="label">SCORE</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="high-score">
+                    <span class="label">HIGH</span>
+                    <span id="high-score">0</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="screen">
+            <canvas id="gameCanvas" width="200" height="200"></canvas>
+            <div id="gameOver" class="game-over hidden">
+                <div class="game-over-text">GAME OVER</div>
+                <div class="final-score">SCORE: <span id="final-score">0</span></div>
+                <button id="restartBtn" class="restart-btn">PLAY AGAIN</button>
+            </div>
+            <div id="startScreen" class="start-screen">
+                <div class="start-text">PRESS START</div>
+                <button id="startBtn" class="start-btn">START GAME</button>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <div class="d-pad">
+                <button class="d-btn d-up" data-dir="up">▲</button>
+                <div class="d-middle">
+                    <button class="d-btn d-left" data-dir="left">◀</button>
+                    <button class="d-btn d-center">●</button>
+                    <button class="d-btn d-right" data-dir="right">▶</button>
+                </div>
+                <button class="d-btn d-down" data-dir="down">▼</button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Use arrow keys or swipe to move</p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
